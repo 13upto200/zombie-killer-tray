@@ -72,8 +72,17 @@ def _is_mcp_package_arg(arg: str) -> bool:
     return False
 
 
+def protected_desktop_runtime(exe: str) -> bool:
+    """Never reap desktop runtimes, including unknown future Store helpers."""
+    path = exe.replace("\\", "/").lower()
+    return (path.rsplit("/", 1)[-1] in {"chatgpt.exe", "codex.exe"}
+            or "/windowsapps/openai.codex_" in path)
+
+
 def classify(exe: str, argv: list[str]) -> str:
     """Only actual executable/module/first script argument counts, never free text."""
+    if protected_desktop_runtime(exe):
+        return ''
     name = Path(exe).name.lower()
     if name in LSP:
         return 'language-server'
@@ -200,6 +209,8 @@ class Record:
 
 def eligible(first: Record, second: Record, min_age: float, now: float) -> bool:
     """Require minimum process lifetime as well as the independent parent-death gates."""
+    if protected_desktop_runtime(second.exe):
+        return False
     return bool(first.kind and first.kind == second.kind
         and first.pid == second.pid and first.ppid == second.ppid
         and first.born == second.born and first.exe == second.exe
