@@ -151,10 +151,6 @@ The table describes behavior visible in the current source. These implementation
 | **Language-server users** | A server may remain after its editor closes. | Checks parent state and minimum process age; it does not infer the time the process became orphaned. |
 | **Developers reviewing local process data** | Process logs can reveal command-line arguments and local paths. | Writes local JSONL audit records; users should protect and inspect those files as needed. |
 
-#### Search terms
-- **English (EN):** `windows mcp process cleanup`, `orphaned language server windows`, `node mcp server cleanup`, `zombie-killer-tray`
-- **German (DE):** `Windows-MCP-Prozesse prüfen`, `verwaiste Sprachserver unter Windows`, `MCP- und Sprachserverprozesse bereinigen`
-
 <a id="sec-06"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix--alternativen"></a>
 ## 6. Scope & Alternatives
 

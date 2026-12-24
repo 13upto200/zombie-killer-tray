@@ -150,10 +150,6 @@ sequenceDiagram
 | **Пользователи языковых серверов** | Сервер может продолжить работу после закрытия редактора. | Проверяет состояние родительского процесса и минимальный возраст; время осиротения не вычисляет. |
 | **Проверка локальных данных о процессах** | Журналы могут раскрывать аргументы командной строки и локальные пути. | Создаёт локальные записи JSONL; защищайте эти файлы и проверяйте их при необходимости. |
 
-#### Поисковые запросы
-- **Английский (EN):** `windows mcp process cleanup`, `orphaned language server windows`, `node mcp server cleanup`, `zombie-killer-tray`
-- **Немецкий (DE):** `Windows-MCP-Prozesse prüfen`, `verwaiste Sprachserver unter Windows`, `MCP- und Sprachserverprozesse bereinigen`
-
 <a id="sec-06"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix--alternativen"></a>
 ## 6. Область применения и альтернативы
 

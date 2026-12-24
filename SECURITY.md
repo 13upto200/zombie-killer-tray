@@ -4,8 +4,7 @@
 
 Please report suspected security vulnerabilities privately through GitHub Security Advisories or by using one of the project contacts listed below. Do not post sensitive command-line arguments, host details, or credentials in public issues or pull requests.
 
-- Project contact: `security@dev-bricks.org`
-- Organization contact: `security@open-bricks.org`
+- Project contact: `kontakt@lukas-geiger-ai.de`
 
 The project does not promise an acknowledgment, triage, or remediation timeline. Contact details do not constitute a service-level agreement.
 

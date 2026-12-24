@@ -151,10 +151,6 @@ Die Tabelle beschreibt Verhalten, das in der aktuellen Quelle sichtbar ist. Dies
 | **Nutzung von Sprachservern** | Ein Sprachserver kann nach dem Schließen des Editors weiterlaufen. | Geprüft werden der Zustand des Elternprozesses und das Mindestalter; der Zeitpunkt, zu dem der Prozess verwaiste, wird nicht ermittelt. |
 | **Prüfung lokaler Prozessdaten** | Protokolle können Befehlszeilenargumente und lokale Pfade offenlegen. | Das Programm schreibt lokale JSONL-Datensätze. Diese Dateien sollten geschützt und bei Bedarf geprüft werden. |
 
-#### Suchbegriffe
-- **Englisch (EN):** `windows mcp process cleanup`, `orphaned language server windows`, `node mcp server cleanup`, `zombie-killer-tray`
-- **Deutsch (DE):** `Windows-MCP-Prozesse prüfen`, `verwaiste Sprachserver unter Windows`, `MCP- und Sprachserverprozesse bereinigen`
-
 <a id="sec-06"></a><a id="comparative-matrix--alternatives"></a><a id="vergleichsmatrix--alternativen"></a>
 ## 6. Umfang und Alternativen
 
