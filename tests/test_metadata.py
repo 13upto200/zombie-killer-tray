@@ -217,8 +217,7 @@ class MetadataContractTests(unittest.TestCase):
         security = ROOT / "SECURITY.md"
         self.assertTrue(security.is_file(), "SECURITY.md must exist")
         text = security.read_text(encoding="utf-8")
-        self.assertIn("security@dev-bricks.org", text)
-        self.assertIn("security@open-bricks.org", text)
+        self.assertIn("kontakt@lukas-geiger-ai.de", text)
         self.assertIn("does not promise", text)
         for withdrawn in ["48 hours", "48-hour", "5 business days", "INV-SLA-10", "521 BGB"]:
             self.assertNotIn(withdrawn, text)
