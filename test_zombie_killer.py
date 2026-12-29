@@ -109,6 +109,20 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(z.classify(r'C:\Users\x\AppData\Local\Programs\Antigravity\resources\bin\language_server.exe',
             ['language_server.exe','multicall','schedule','43 14 * * *']),'language-server')
 
+    def test_renamed_filecommander_package(self):
+        cmd = 'C:/Windows/System32/cmd.exe'
+        for package, shim in [('filecommander-mcp', 'filecommander-mcp'),
+                              ('ellmos-filecommander-mcp', 'ellmos-filecommander')]:
+            with self.subTest(package=package):
+                self.assertEqual(z.classify('C:/node.exe', ['node.exe', f'C:/node_modules/{package}/dist/index.js']), 'mcp')
+                self.assertEqual(z.classify(cmd, ['cmd.exe', '/c', 'npx', '-y', f'{package}@latest']), 'mcp')
+                self.assertEqual(z.classify(cmd, ['cmd.exe', '/c', f'C:/x/node_modules/.bin/{shim}.cmd']), 'mcp')
+        # Similar names and other files of the package are not targets.
+        for path in ['my-filecommander-mcp/dist/index.js', 'filecommander-mcp-tools/dist/index.js',
+                     '@other/filecommander-mcp/dist/index.js', 'filecommander-mcp/test/test.js']:
+            with self.subTest(path=path):
+                self.assertEqual(z.classify('C:/node.exe', ['node.exe', f'C:/node_modules/{path}']), '')
+
     def test_expanded_mcp_and_helper_classification(self):
         # 1. npx .bin/.. normalized path for scoped & unscoped MCP packages
         self.assertEqual(

@@ -26,7 +26,8 @@ ANTIGRAVITY_IMAGE = '/antigravity/resources/bin/' + ANTIGRAVITY_LS
 ANTIGRAVITY_SCHEDULE = ('multicall', 'schedule')
 NODE_ENTRIES = frozenset({'typescript-language-server', 'pyright-langserver',
     'yaml-language-server', 'bash-language-server', 'vscode-json-languageserver'})
-MCP_PACKAGES = frozenset({'ellmos-filecommander-mcp', 'ellmos-codecommander-mcp',
+MCP_PACKAGES = frozenset({'filecommander-mcp',  # new name since 1.12.0; the old package stays in use
+    'ellmos-filecommander-mcp', 'ellmos-codecommander-mcp',
     'ellmos-controlcenter-mcp', 'ellmos-clatcher-mcp', 'ellmos-n8n-manager-mcp',
     'ellmos-homebase-mcp', 'ellmos-servercommander-mcp', 'n8n-manager-mcp',
     'chrome-devtools-mcp', 'mcp-pdf-server', '@googlemaps/code-assist-mcp',
@@ -37,6 +38,7 @@ MCP_SUFFIXES = frozenset({
     'build/src/bin/chrome-devtools-mcp.js', 'build/src/telemetry/watchdog.js',
     'bin/ellmos-homebase.js', 'bin/ellmos-servercommander.js'})
 MCP_BIN_SHIMS = frozenset({
+    'filecommander-mcp.cmd',
     'ellmos-filecommander.cmd', 'ellmos-codecommander.cmd', 'ellmos-controlcenter.cmd',
     'ellmos-clatcher.cmd', 'ellmos-n8n-manager.cmd', 'ellmos-homebase.cmd',
     'ellmos-servercommander.cmd', 'n8n-manager-mcp.cmd', 'chrome-devtools-mcp.cmd',

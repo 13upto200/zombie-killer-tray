@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+- `filecommander-mcp`, the new npm name of `ellmos-filecommander-mcp`, is recognised as an MCP package
+  (`node_modules` entrypoint, `npx` and command shim). The old name stays supported. All other checks are unchanged.
+
 ### Fixed
 - Increased default snapshot scan work budget from 8 to 15 seconds to prevent
   `read-only process snapshot deadline exceeded` timeouts under high CPU load

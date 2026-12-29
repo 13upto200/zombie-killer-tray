@@ -160,7 +160,7 @@ sequenceDiagram
 
 [CareCenter-for-Codex](https://github.com/dev-bricks/CareCenter-for-Codex) может по выбору запускать закреплённую версию Zombie Killer Tray в режиме наблюдения как отдельный процесс. Ссылки ниже ведут на необязательные кандидаты для обслуживания процессов MCP. Команда процесса-кандидата должна соответствовать поддерживаемой точке входа пакета в `node_modules` и проходить все действующие проверки процесса и применения. Наличие ссылки не делает сервер зависимостью проекта или импортируемым модулем.
 
-- [ellmos-filecommander-mcp](https://github.com/open201miles/filecommander-mcp) — необязательный кандидат MCP-сервера
+- [filecommander-mcp](https://github.com/open201miles/filecommander-mcp) — необязательный кандидат MCP-сервера
 - [ellmos-codecommander-mcp](https://github.com/open201miles/codecommander-mcp) — необязательный кандидат MCP-сервера
 - [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) — необязательный кандидат MCP-сервера
 - [ellmos-homebase-mcp](https://github.com/open201miles/homebase-mcp) — необязательный кандидат MCP-сервера
@@ -245,11 +245,11 @@ python -m zombie_killer_tray scan
 <a id="sec-12"></a><a id="allowlist-configuration--reaping-rules"></a><a id="allowlist-konfiguration--reaping-regeln"></a>
 ## 12. Список разрешённых точек входа и правила отбора процессов
 
-Процесс-кандидат должен соответствовать одной из групп точек входа, определённых в [`killer.py`](src/zombie_killer_tray/killer.py#L17-L51):
+Процесс-кандидат должен соответствовать одной из групп точек входа, определённых в [`killer.py`](src/zombie_killer_tray/killer.py#L17-L53):
 
 - **Исполняемые файлы LSP:** `rust-analyzer.exe`, `clangd.exe`, `gopls.exe`, `zls.exe`.
 - **Точки входа Node.js:** `typescript-language-server`, `pyright-langserver`, `yaml-language-server`, `bash-language-server`, `vscode-json-languageserver`.
-- **Пакеты MCP:** `ellmos-filecommander-mcp`, `ellmos-codecommander-mcp`, `ellmos-controlcenter-mcp`, `ellmos-clatcher-mcp`, `ellmos-n8n-manager-mcp`, `ellmos-homebase-mcp`, `ellmos-servercommander-mcp`, `n8n-manager-mcp`, `chrome-devtools-mcp`, `mcp-pdf-server`, `@googlemaps/code-assist-mcp`, `@modelcontextprotocol/server-filesystem`, `@modelcontextprotocol/server-memory`, `@modelcontextprotocol/server-sequential-thinking`, `@upstash/context7-mcp`.
+- **Пакеты MCP:** `filecommander-mcp`, `ellmos-filecommander-mcp`, `ellmos-codecommander-mcp`, `ellmos-controlcenter-mcp`, `ellmos-clatcher-mcp`, `ellmos-n8n-manager-mcp`, `ellmos-homebase-mcp`, `ellmos-servercommander-mcp`, `n8n-manager-mcp`, `chrome-devtools-mcp`, `mcp-pdf-server`, `@googlemaps/code-assist-mcp`, `@modelcontextprotocol/server-filesystem`, `@modelcontextprotocol/server-memory`, `@modelcontextprotocol/server-sequential-thinking`, `@upstash/context7-mcp`.
 - **Модули Python:** `pylsp`, `jedi_language_server`, `mcp_server_git`, `mcp_server_fetch`, `mcp_server_time`, `open_compute.mcp_server`, `markitdown_mcp`, `homebase.server`, `servercommander.server`.
 - **Задания планировщика Antigravity:** `language_server.exe` только из пути установки, заканчивающегося на `/Antigravity/resources/bin/`, и только с аргументами `multicall schedule`.
 - **Оболочки-обёртки и вспомогательные процессы агентов:** `cmd.exe`, `powershell.exe`, `pwsh.exe`, `rg.exe`, `antigravity.exe` (оцениваются исключительно в рамках проверенных изолированных цепочек инструментов и обёрток).
