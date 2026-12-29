@@ -161,7 +161,7 @@ This project covers one narrow workflow: checking a configured set of Windows MC
 
 [CareCenter-for-Codex](https://github.com/dev-bricks/CareCenter-for-Codex) can optionally start a pinned version of Zombie Killer Tray in watch mode as a separate process. The linked MCP servers are optional process-maintenance candidates. A running process is eligible only when its command matches the supported `node_modules` package entrypoint and it passes every existing process and apply guard. Listing a server does not make it a project dependency or imported module.
 
-- [ellmos-filecommander-mcp](https://github.com/open201miles/filecommander-mcp) — optional MCP server candidate
+- [filecommander-mcp](https://github.com/open201miles/filecommander-mcp) — optional MCP server candidate
 - [ellmos-codecommander-mcp](https://github.com/open201miles/codecommander-mcp) — optional MCP server candidate
 - [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) — optional MCP server candidate
 - [ellmos-homebase-mcp](https://github.com/open201miles/homebase-mcp) — optional MCP server candidate
@@ -246,11 +246,11 @@ The engine writes its JSONL audit and worker-error files in the process current 
 <a id="sec-12"></a><a id="allowlist-configuration--reaping-rules"></a><a id="allowlist-konfiguration--reaping-regeln"></a>
 ## 12. Allowlist & Candidate Rules
 
-Candidates must match one of the source-defined entrypoint sets in [`killer.py`](src/zombie_killer_tray/killer.py#L17-L51):
+Candidates must match one of the source-defined entrypoint sets in [`killer.py`](src/zombie_killer_tray/killer.py#L17-L53):
 
 - **LSP executables:** `rust-analyzer.exe`, `clangd.exe`, `gopls.exe`, `zls.exe`.
 - **Node entrypoints:** `typescript-language-server`, `pyright-langserver`, `yaml-language-server`, `bash-language-server`, `vscode-json-languageserver`.
-- **MCP packages:** `ellmos-filecommander-mcp`, `ellmos-codecommander-mcp`, `ellmos-controlcenter-mcp`, `ellmos-clatcher-mcp`, `ellmos-n8n-manager-mcp`, `ellmos-homebase-mcp`, `ellmos-servercommander-mcp`, `n8n-manager-mcp`, `chrome-devtools-mcp`, `mcp-pdf-server`, `@googlemaps/code-assist-mcp`, `@modelcontextprotocol/server-filesystem`, `@modelcontextprotocol/server-memory`, `@modelcontextprotocol/server-sequential-thinking`, `@upstash/context7-mcp`.
+- **MCP packages:** `filecommander-mcp`, `ellmos-filecommander-mcp`, `ellmos-codecommander-mcp`, `ellmos-controlcenter-mcp`, `ellmos-clatcher-mcp`, `ellmos-n8n-manager-mcp`, `ellmos-homebase-mcp`, `ellmos-servercommander-mcp`, `n8n-manager-mcp`, `chrome-devtools-mcp`, `mcp-pdf-server`, `@googlemaps/code-assist-mcp`, `@modelcontextprotocol/server-filesystem`, `@modelcontextprotocol/server-memory`, `@modelcontextprotocol/server-sequential-thinking`, `@upstash/context7-mcp`.
 - **Python modules:** `pylsp`, `jedi_language_server`, `mcp_server_git`, `mcp_server_fetch`, `mcp_server_time`, `open_compute.mcp_server`, `markitdown_mcp`, `homebase.server`, `servercommander.server`.
 - **Antigravity scheduler jobs:** `language_server.exe` only from the install path ending in `/Antigravity/resources/bin/` and only with the arguments `multicall schedule`.
 - **Shell wrappers and agent helpers:** `cmd.exe`, `powershell.exe`, `pwsh.exe`, `rg.exe`, `antigravity.exe` (evaluated only within verified orphaned tool chains and wrapper processes).

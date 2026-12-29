@@ -164,7 +164,7 @@ El proyecto cubre un flujo concreto: comprueba un conjunto configurado de proces
 
 [CareCenter-for-Codex](https://github.com/dev-bricks/CareCenter-for-Codex) puede iniciar opcionalmente una versión fijada de Zombie Killer Tray en modo de vigilancia como proceso independiente. Los servidores MCP enlazados son candidatos opcionales para el mantenimiento de procesos. Un proceso solo puede considerarse si su comando coincide con el punto de entrada admitido del paquete en `node_modules` y supera todas las comprobaciones de proceso y aplicación existentes. Los enlaces no convierten esos servidores en dependencias ni módulos importados del proyecto.
 
-- [ellmos-filecommander-mcp](https://github.com/open201miles/filecommander-mcp) — candidato opcional de servidor MCP
+- [filecommander-mcp](https://github.com/open201miles/filecommander-mcp) — candidato opcional de servidor MCP
 - [ellmos-codecommander-mcp](https://github.com/open201miles/codecommander-mcp) — candidato opcional de servidor MCP
 - [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) — candidato opcional de servidor MCP
 - [ellmos-homebase-mcp](https://github.com/open201miles/homebase-mcp) — candidato opcional de servidor MCP
@@ -249,11 +249,11 @@ El motor escribe los registros JSONL y los archivos de error del proceso de trab
 <a id="sec-12"></a><a id="allowlist-configuration--reaping-rules"></a><a id="allowlist-konfiguration--reaping-regeln"></a>
 ## 12. Lista permitida y reglas para los procesos candidatos
 
-Para ser candidato, el proceso debe coincidir con uno de los conjuntos de puntos de entrada definidos en [`killer.py`](src/zombie_killer_tray/killer.py#L17-L51):
+Para ser candidato, el proceso debe coincidir con uno de los conjuntos de puntos de entrada definidos en [`killer.py`](src/zombie_killer_tray/killer.py#L17-L53):
 
 - **Ejecutables de servidores de lenguaje (LSP):** `rust-analyzer.exe`, `clangd.exe`, `gopls.exe`, `zls.exe`.
 - **Puntos de entrada de Node.js:** `typescript-language-server`, `pyright-langserver`, `yaml-language-server`, `bash-language-server`, `vscode-json-languageserver`.
-- **Paquetes MCP:** `ellmos-filecommander-mcp`, `ellmos-codecommander-mcp`, `ellmos-controlcenter-mcp`, `ellmos-clatcher-mcp`, `ellmos-n8n-manager-mcp`, `ellmos-homebase-mcp`, `ellmos-servercommander-mcp`, `n8n-manager-mcp`, `chrome-devtools-mcp`, `mcp-pdf-server`, `@googlemaps/code-assist-mcp`, `@modelcontextprotocol/server-filesystem`, `@modelcontextprotocol/server-memory`, `@modelcontextprotocol/server-sequential-thinking`, `@upstash/context7-mcp`.
+- **Paquetes MCP:** `filecommander-mcp`, `ellmos-filecommander-mcp`, `ellmos-codecommander-mcp`, `ellmos-controlcenter-mcp`, `ellmos-clatcher-mcp`, `ellmos-n8n-manager-mcp`, `ellmos-homebase-mcp`, `ellmos-servercommander-mcp`, `n8n-manager-mcp`, `chrome-devtools-mcp`, `mcp-pdf-server`, `@googlemaps/code-assist-mcp`, `@modelcontextprotocol/server-filesystem`, `@modelcontextprotocol/server-memory`, `@modelcontextprotocol/server-sequential-thinking`, `@upstash/context7-mcp`.
 - **Módulos Python:** `pylsp`, `jedi_language_server`, `mcp_server_git`, `mcp_server_fetch`, `mcp_server_time`, `open_compute.mcp_server`, `markitdown_mcp`, `homebase.server`, `servercommander.server`.
 - **Trabajos del planificador de Antigravity:** `language_server.exe` solo desde la ruta de instalación que termina en `/Antigravity/resources/bin/` y solo con los argumentos `multicall schedule`.
 - **Envoltorios de shell y asistentes de agentes:** `cmd.exe`, `powershell.exe`, `pwsh.exe`, `rg.exe`, `antigravity.exe` (evaluados únicamente dentro de cadenas de herramientas y envoltorios huérfanos verificados).

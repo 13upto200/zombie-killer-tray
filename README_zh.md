@@ -164,7 +164,7 @@ sequenceDiagram
 
 [CareCenter-for-Codex](https://github.com/dev-bricks/CareCenter-for-Codex) 可选择以监视模式作为独立进程启动固定版本的 Zombie Killer Tray。下面链接的 MCP 服务器是可选的进程维护候选项。只有当运行命令符合受支持的 `node_modules` 包入口并通过所有现有进程检查与执行操作保护条件时，进程才可能符合条件。列出链接并不表示这些服务器是本项目的依赖或导入模块。
 
-- [ellmos-filecommander-mcp](https://github.com/open201miles/filecommander-mcp) — 可选的 MCP 服务器候选项
+- [filecommander-mcp](https://github.com/open201miles/filecommander-mcp) — 可选的 MCP 服务器候选项
 - [ellmos-codecommander-mcp](https://github.com/open201miles/codecommander-mcp) — 可选的 MCP 服务器候选项
 - [ellmos-controlcenter-mcp](https://github.com/open201miles/controlcenter-mcp) — 可选的 MCP 服务器候选项
 - [ellmos-homebase-mcp](https://github.com/open201miles/homebase-mcp) — 可选的 MCP 服务器候选项
@@ -249,11 +249,11 @@ python -m zombie_killer_tray scan
 <a id="sec-12"></a><a id="allowlist-configuration--reaping-rules"></a><a id="allowlist-konfiguration--reaping-regeln"></a>
 ## 12. 许可名单与候选进程规则
 
-候选进程必须匹配 [`killer.py`](src/zombie_killer_tray/killer.py#L17-L51) 中定义的以下某一组入口：
+候选进程必须匹配 [`killer.py`](src/zombie_killer_tray/killer.py#L17-L53) 中定义的以下某一组入口：
 
 - **LSP 可执行文件：** `rust-analyzer.exe`、`clangd.exe`、`gopls.exe`、`zls.exe`。
 - **Node.js 入口：** `typescript-language-server`、`pyright-langserver`、`yaml-language-server`、`bash-language-server`、`vscode-json-languageserver`。
-- **MCP 包：** `ellmos-filecommander-mcp`、`ellmos-codecommander-mcp`、`ellmos-controlcenter-mcp`、`ellmos-clatcher-mcp`、`ellmos-n8n-manager-mcp`、`ellmos-homebase-mcp`、`ellmos-servercommander-mcp`、`n8n-manager-mcp`、`chrome-devtools-mcp`、`mcp-pdf-server`、`@googlemaps/code-assist-mcp`、`@modelcontextprotocol/server-filesystem`、`@modelcontextprotocol/server-memory`、`@modelcontextprotocol/server-sequential-thinking`、`@upstash/context7-mcp`。
+- **MCP 包：** `filecommander-mcp`、`ellmos-filecommander-mcp`、`ellmos-codecommander-mcp`、`ellmos-controlcenter-mcp`、`ellmos-clatcher-mcp`、`ellmos-n8n-manager-mcp`、`ellmos-homebase-mcp`、`ellmos-servercommander-mcp`、`n8n-manager-mcp`、`chrome-devtools-mcp`、`mcp-pdf-server`、`@googlemaps/code-assist-mcp`、`@modelcontextprotocol/server-filesystem`、`@modelcontextprotocol/server-memory`、`@modelcontextprotocol/server-sequential-thinking`、`@upstash/context7-mcp`。
 - **Python 模块：** `pylsp`、`jedi_language_server`、`mcp_server_git`、`mcp_server_fetch`、`mcp_server_time`、`open_compute.mcp_server`、`markitdown_mcp`、`homebase.server`、`servercommander.server`。
 - **Antigravity 调度任务：** 仅限安装路径以 `/Antigravity/resources/bin/` 结尾的 `language_server.exe`，且参数为 `multicall schedule`。
 - **Shell 包装器与代理辅助工具：** `cmd.exe`、`powershell.exe`、`pwsh.exe`、`rg.exe`、`antigravity.exe`（仅在经过验证的孤立工具链与包装链中进行评估）。
