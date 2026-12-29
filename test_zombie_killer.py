@@ -117,6 +117,14 @@ class SafetyTests(unittest.TestCase):
                 self.assertEqual(z.classify('C:/node.exe', ['node.exe', f'C:/node_modules/{package}/dist/index.js']), 'mcp')
                 self.assertEqual(z.classify(cmd, ['cmd.exe', '/c', 'npx', '-y', f'{package}@latest']), 'mcp')
                 self.assertEqual(z.classify(cmd, ['cmd.exe', '/c', f'C:/x/node_modules/.bin/{shim}.cmd']), 'mcp')
+        # A package name that is only an argument of another command is not a target.
+        for rest in (['cd', 'filecommander-mcp', '&&', 'npm', 'test'], ['git', 'clone', 'https://x/y', 'filecommander-mcp'],
+                     ['npm', 'view', 'chrome-devtools-mcp'], ['/s', '/c', 'code', 'filecommander-mcp']):
+            with self.subTest(rest=rest):
+                self.assertEqual(z.classify(cmd, ['cmd.exe', '/d' if rest[0] == '/s' else '/c', *rest]), '')
+        for argv in (['/c', 'filecommander-mcp'], ['/d', '/s', '/c', 'filecommander-mcp.cmd', '--x']):
+            with self.subTest(argv=argv):
+                self.assertEqual(z.classify(cmd, ['cmd.exe', *argv]), 'mcp')
         # Similar names and other files of the package are not targets.
         for path in ['my-filecommander-mcp/dist/index.js', 'filecommander-mcp-tools/dist/index.js',
                      '@other/filecommander-mcp/dist/index.js', 'filecommander-mcp/test/test.js']:
