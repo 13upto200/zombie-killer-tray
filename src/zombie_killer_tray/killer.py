@@ -114,10 +114,12 @@ def classify(exe: str, argv: list[str]) -> str:
         if (any(a.endswith('/npx.cmd') or a in {'npx.cmd', 'npx'} for a in rest)
                 and any(_is_mcp_package_arg(a) for a in rest)):
             return 'mcp'
+        # A bare name counts only as the command itself, not as an argument (`cd filecommander-mcp`).
+        command = next((i for i, a in enumerate(rest) if not a.startswith('/')), -1)
         if any(
             a.rsplit('/', 1)[-1].rstrip('"').removesuffix('.cmd') + '.cmd' in MCP_BIN_SHIMS
-            and ('/node_modules/.bin/' in a or '/' not in a)
-            for a in rest
+            and ('/node_modules/.bin/' in a or ('/' not in a and i == command))
+            for i, a in enumerate(rest)
         ):
             return 'mcp'
         return ''

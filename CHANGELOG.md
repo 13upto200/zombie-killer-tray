@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+- `cmd.exe` counts as an MCP wrapper by a bare command name only when that name is the command itself. Before,
+  `cmd /c cd filecommander-mcp && npm test` or `git clone … filecommander-mcp` also matched.
+
 ### Added
 - `filecommander-mcp`, the new npm name of `ellmos-filecommander-mcp`, is recognised as an MCP package
   (`node_modules` entrypoint, `npx` and command shim). The old name stays supported. All other checks are unchanged.
